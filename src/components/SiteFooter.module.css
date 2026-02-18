@@ -1,0 +1,38 @@
+.footer {
+  margin-top: 5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid #999;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  color: #8894a1;
+  font-size: 0.75rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  color: #8d97a4;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .links {
+    font-size: 1rem;
+  }
+}

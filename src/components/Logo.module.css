@@ -1,0 +1,14 @@
+.logo {
+  font-family: var(--font-heading), sans-serif;
+  color: var(--orange);
+  font-size: clamp(2rem, 2.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: lowercase;
+}
+
+.logo span {
+  display: inline-block;
+  transform: skewX(-12deg);
+}
