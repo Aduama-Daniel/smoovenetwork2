@@ -1,0 +1,160 @@
+.contact {
+  margin-top: 4.4rem;
+}
+
+.contact h2 {
+  color: #b5b6ba;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.form {
+  margin-top: 1.25rem;
+  max-width: 100%;
+}
+
+.form label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #353b44;
+  margin-bottom: 0.85rem;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  border: 1px solid #ff7e36;
+  background: transparent;
+  border-radius: 0.4rem;
+  padding: 0.8rem 0.85rem;
+  margin-top: 0.42rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+}
+
+.form textarea {
+  min-height: 210px;
+  resize: vertical;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.formActions {
+  margin-top: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.formActions button {
+  border: none;
+  border-radius: 0.35rem;
+  background: var(--orange);
+  color: #fff;
+  min-width: min(430px, 100%);
+  font-size: 1.05rem;
+  padding: 0.92rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formActions button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.formActions div {
+  display: flex;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.formActions a {
+  font-size: 0.72rem;
+  color: #3e4652;
+  letter-spacing: 0.03em;
+}
+
+.success,
+.error {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.success {
+  color: #1f7a49;
+}
+
+.error {
+  color: #b93d2a;
+}
+
+@media (max-width: 980px) {
+  .contact h2 {
+    font-size: clamp(1.8rem, 7.2vw, 2.35rem);
+    line-height: 1.05;
+  }
+
+  .form {
+    margin-top: 0.9rem;
+  }
+
+  .form label {
+    font-size: 0.86rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .form input,
+  .form textarea {
+    font-size: 0.82rem;
+    padding: 0.62rem 0.68rem;
+    border-radius: 0.35rem;
+    margin-top: 0.3rem;
+  }
+
+  .form textarea {
+    min-height: 112px;
+  }
+
+  .formRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .formActions {
+    margin-top: 0.55rem;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .formActions button {
+    min-width: 138px;
+    width: auto;
+    font-size: 0.93rem;
+    padding: 0.72rem 1rem;
+    border-radius: 0.32rem;
+  }
+
+  .formActions div {
+    justify-content: flex-start;
+    gap: 0.45rem 0.85rem;
+    max-width: 210px;
+  }
+
+  .formActions a {
+    font-size: 0.64rem;
+    letter-spacing: 0.02em;
+  }
+}

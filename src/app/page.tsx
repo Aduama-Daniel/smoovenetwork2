@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import BrandsShowcase from "@/components/BrandsShowcase";
+import ContactSection from "@/components/ContactSection";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import styles from "./page.module.css";
@@ -25,35 +28,28 @@ export default function Home() {
       <SiteHeader />
       <main className={`page-shell ${styles.main}`}>
         <section className={styles.hero}>
-          <div>
+          <div className={styles.heroCopy}>
             <h1>
               Smoove Network is a multifaceted parent company and creative ecosystem dedicated to
               the intersection of media, technology and social impact.
             </h1>
-            <Link href="/about" className={styles.readMore}>
-              Read more about us <span>?</span>
-            </Link>
           </div>
-          <img
-            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80"
+          <Image
+            src="/heroimage-v2.png"
             alt="Smoove team collaborating"
             className={styles.heroImage}
+            width={1200}
+            height={780}
+            priority
           />
+          <Link href="/about" className={styles.readMore}>
+            Read more about us <span>-&gt;</span>
+          </Link>
         </section>
 
         <section>
           <h2 className={styles.sectionTitle}>Our Brands</h2>
-          <div className={styles.brandGrid}>
-            <article className={styles.brandPrimary}>
-              <h3>smoove247</h3>
-              <p>
-                A New Media &amp; Content Hub <span>?</span>
-              </p>
-            </article>
-            <div className={styles.brandStrip} />
-            <div className={styles.brandStripBlue} />
-            <div className={styles.brandStripMint} />
-          </div>
+          <BrandsShowcase />
         </section>
 
         <section>
@@ -75,38 +71,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.contact}>
-          <h2>
-            Love to hear from you,
-            <br />
-            Get in touch ??
-          </h2>
-          <form className={styles.form}>
-            <div className={styles.formRow}>
-              <label>
-                Your Name
-                <input type="text" placeholder="Enter your name" />
-              </label>
-              <label>
-                Your Email
-                <input type="email" placeholder="Enter your email" />
-              </label>
-            </div>
-            <label>
-              Your Message
-              <textarea placeholder="Got questions, media inquiries, or want to collaborate? Reach out" />
-            </label>
-            <div className={styles.formActions}>
-              <button type="submit">Just Send ?</button>
-              <div>
-                <a href="#">EMAIL ?</a>
-                <a href="#">PHONE ?</a>
-                <a href="#">X ?</a>
-                <a href="#">INSTAGRAM ?</a>
-              </div>
-            </div>
-          </form>
-        </section>
+        <ContactSection />
       </main>
       <SiteFooter />
     </div>

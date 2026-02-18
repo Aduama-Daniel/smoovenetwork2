@@ -1,0 +1,278 @@
+.main {
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.main section + section {
+  margin-top: 3.5rem;
+}
+
+.story {
+  max-width: 860px;
+  margin: 3.25rem auto 0;
+}
+
+.story h1 {
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 2.85rem);
+}
+
+.story p {
+  color: #4f5e6f;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.68;
+  margin-top: 1rem;
+}
+
+.journeySection {
+  margin-top: 0;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.journeySection h2,
+.sectionTitle {
+  text-align: center;
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  margin-bottom: 1.25rem;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.verticalLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #cecece;
+}
+
+.timelineItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 3.25rem;
+  align-items: stretch;
+  min-height: 118px;
+}
+
+.point {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1rem;
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(30, 47, 66, 0.15);
+}
+
+.timelineCard {
+  background: #f3f3f3;
+  border: 1px solid #dde2e8;
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+  min-height: 118px;
+  width: min(100%, 430px);
+}
+
+.timelineCard h3 {
+  font-size: clamp(1.6rem, 2.2vw, 2.05rem);
+  margin-bottom: 0.3rem;
+}
+
+.timelineCard p {
+  color: #4f5e6f;
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+  line-height: 1.48;
+}
+
+.left {
+  grid-column: 1 / 2;
+  text-align: right;
+  justify-self: end;
+}
+
+.right {
+  grid-column: 2 / 3;
+  text-align: left;
+  justify-self: start;
+}
+
+.valueGrid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.valueCard {
+  border: 1px solid #ced5dc;
+  background: #f6f6f6;
+  border-radius: 0.8rem;
+  padding: 1.1rem 0.9rem;
+  min-height: 205px;
+  text-align: center;
+}
+
+.valueCard span {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #35516f;
+  letter-spacing: 0.04em;
+}
+
+.valueCard h3 {
+  margin: 0.65rem 0;
+  font-size: 1.35rem;
+}
+
+.valueCard p {
+  color: #596777;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.leadership {
+  margin-top: 0;
+}
+
+.leadership > p {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  color: #556474;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.leaderGrid {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.leaderCard {
+  border: 1px solid #d0d5da;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.leaderCard :global(img) {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.leaderCard div {
+  text-align: center;
+  padding: 0.9rem 0.8rem 1rem;
+}
+
+.leaderCard h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+.leaderCard p {
+  color: #556474;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1140px) {
+  .main section + section {
+    margin-top: 3rem;
+  }
+
+  .valueGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .leaderGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .story {
+    margin-top: 2.2rem;
+  }
+
+  .main section + section {
+    margin-top: 2.25rem;
+  }
+
+  .journeySection h2,
+  .sectionTitle {
+    margin-bottom: 1rem;
+  }
+
+  .timelineItem {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    min-height: 0;
+  }
+
+  .verticalLine {
+    display: none;
+  }
+
+  .left,
+  .right {
+    grid-column: auto;
+    text-align: left;
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .point {
+    position: static;
+    width: 38px;
+    height: 38px;
+    transform: none;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .valueGrid,
+  .leaderGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leaderCard :global(img) {
+    height: 250px;
+    object-position: center 22%;
+  }
+}
+
+@media (max-width: 560px) {
+  .valueGrid,
+  .leaderGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderCard :global(img) {
+    height: 280px;
+    object-position: center 20%;
+  }
+}

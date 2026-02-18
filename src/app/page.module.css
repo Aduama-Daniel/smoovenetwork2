@@ -1,0 +1,243 @@
+.main {
+  padding-top: 1.75rem;
+  padding-bottom: 1rem;
+}
+
+.main section + section {
+  margin-top: 4rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-areas:
+    "copy media"
+    "link media";
+  gap: 2.75rem;
+  align-items: center;
+  min-height: clamp(460px, 72vh, 700px);
+}
+
+.heroCopy {
+  grid-area: copy;
+}
+
+.hero h1 {
+  max-width: 24ch;
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  line-height: 1.12;
+  color: #1f1f22;
+  letter-spacing: -0.02em;
+}
+
+.readMore {
+  grid-area: link;
+  justify-self: start;
+  display: inline-flex;
+  color: var(--orange);
+  font-size: clamp(1.1rem, 1.45vw, 1.5rem);
+  font-weight: 700;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.heroImage {
+  grid-area: media;
+  width: 100%;
+  height: min(64vh, 520px);
+  object-fit: cover;
+  border-radius: 0.9rem;
+}
+
+.sectionTitle,
+.sectionTitleMuted {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: clamp(1.9rem, 2.5vw, 2.8rem);
+  letter-spacing: -0.01em;
+}
+
+.sectionTitle {
+  color: #222529;
+}
+
+.sectionTitleMuted {
+  color: #afb1b5;
+}
+
+.initiativeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.initiativeCard {
+  border: 1px solid #ff7e36;
+  border-radius: 1rem;
+  background: #f5f5f5;
+  padding: 1.1rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  color: #2d3138;
+}
+
+.cardWide {
+  grid-column: 1 / -1;
+}
+
+.pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: var(--orange);
+  color: white;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.initiativeCard p {
+  font-size: 0.98rem;
+  line-height: 1.52;
+}
+
+.contact {
+  margin-top: 4.4rem;
+}
+
+.contact h2 {
+  color: #b5b6ba;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.form {
+  margin-top: 1.25rem;
+  max-width: 100%;
+}
+
+.form label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #353b44;
+  margin-bottom: 0.85rem;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  border: 1px solid #ff7e36;
+  background: transparent;
+  border-radius: 0.4rem;
+  padding: 0.8rem 0.85rem;
+  margin-top: 0.42rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+}
+
+.form textarea {
+  min-height: 210px;
+  resize: vertical;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.formActions {
+  margin-top: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.formActions button {
+  border: none;
+  border-radius: 0.35rem;
+  background: var(--orange);
+  color: #fff;
+  min-width: min(430px, 100%);
+  font-size: 1.05rem;
+  padding: 0.92rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formActions div {
+  display: flex;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.formActions a {
+  font-size: 0.72rem;
+  color: #3e4652;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 980px) {
+  .main {
+    padding-top: 1rem;
+  }
+
+  .main section + section {
+    margin-top: 3rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "copy"
+      "media"
+      "link";
+    min-height: 0;
+    gap: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+
+  .heroImage {
+    height: clamp(250px, 42svh, 340px);
+    border-radius: 0.75rem;
+  }
+
+  .readMore {
+    font-size: 1.05rem;
+    gap: 0.28rem;
+  }
+
+  .initiativeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .formActions {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .formActions button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .formActions div {
+    justify-content: flex-start;
+  }
+}
