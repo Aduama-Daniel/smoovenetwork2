@@ -23,22 +23,59 @@
 }
 
 .hero h1 {
-  max-width: 24ch;
-  font-size: clamp(1.6rem, 3vw, 2.8rem);
-  line-height: 1.12;
+  max-width: 25ch;
+  font-size: clamp(1.45rem, 2.7vw, 2.45rem);
+  line-height: 1.2;
   color: #1f1f22;
   letter-spacing: -0.02em;
+  font-weight: 400;
 }
 
 .readMore {
   grid-area: link;
   justify-self: start;
   display: inline-flex;
-  color: var(--orange);
+  color: #6d737b;
   font-size: clamp(1.1rem, 1.45vw, 1.5rem);
-  font-weight: 700;
+  font-weight: 600;
   align-items: center;
   gap: 0.4rem;
+}
+
+.angledArrow {
+  display: inline-block;
+  transform: rotate(-45deg);
+}
+
+/* Interactive states for hero read-more link */
+.readMore {
+  cursor: pointer;
+  padding: 0.25rem 0.35rem;
+  border-radius: 0.35rem;
+  transition: transform 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.readMore:hover {
+  transform: translateY(-3px);
+  color: #ff7e36;
+  background-color: rgba(255,126,54,0.06);
+}
+
+.readMore:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.readMore:focus-visible {
+  outline: 2px solid rgba(255,126,54,0.14);
+  outline-offset: 3px;
+}
+
+.readMore .angledArrow {
+  transition: transform 180ms ease, margin-left 180ms ease;
+}
+
+.readMore:hover .angledArrow {
+  transform: translateX(4px) rotate(-45deg);
 }
 
 .heroImage {
@@ -55,6 +92,7 @@
   margin-bottom: 1rem;
   font-size: clamp(1.9rem, 2.5vw, 2.8rem);
   letter-spacing: -0.01em;
+  text-align: left;
 }
 
 .sectionTitle {
@@ -62,7 +100,7 @@
 }
 
 .sectionTitleMuted {
-  color: #afb1b5;
+  color: #000000;
 }
 
 .initiativeGrid {
@@ -72,7 +110,7 @@
 }
 
 .initiativeCard {
-  border: 1px solid #ff7e36;
+  border: 1px solid #a9a9a9;
   border-radius: 1rem;
   background: #f5f5f5;
   padding: 1.1rem;
@@ -103,13 +141,24 @@
   line-height: 1.52;
 }
 
+.joinLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #6d737b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .contact {
   margin-top: 4.4rem;
 }
 
 .contact h2 {
-  color: #b5b6ba;
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  color: #000000;
+  font-size: clamp(2.8rem, 4.2vw, 4rem);
   line-height: 1.08;
   letter-spacing: -0.01em;
 }
@@ -203,9 +252,9 @@
   }
 
   .hero h1 {
-    font-size: clamp(1.45rem, 6vw, 2rem);
-    line-height: 1.1;
-    max-width: 22ch;
+    font-size: clamp(1.28rem, 4.9vw, 1.72rem);
+    line-height: 1.16;
+    max-width: 24ch;
   }
 
   .heroImage {

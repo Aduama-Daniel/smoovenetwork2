@@ -1,7 +1,9 @@
+import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import TimelineSection from "./TimelineSection";
 import styles from "./page.module.css";
 
 const siteName = "Smoove Network";
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: "/heroimage-v2.png",
+        url: "/smoove_about_hero_v4.png",
         width: 1200,
         height: 780,
         alt: "Smoove Network team",
@@ -32,117 +34,41 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `About | ${siteName}`,
     description: aboutDescription,
-    images: ["/heroimage-v2.png"],
+    images: ["/smoove_about_hero_v4.png"],
   },
 };
 
-type IconType = "spark" | "studio" | "stream" | "events" | "impact";
-
-const timeline: Array<{
-  year: string;
-  text: string;
-  icon: IconType;
-  side: "left" | "right";
-  color: string;
-}> = [
-  {
-    year: "2020 - 2022",
-    text: "Smoove Network was founded with a mission to bridge creativity and technology. Started with our first subsidiary, Smoove Digital.",
-    icon: "spark",
-    side: "left",
-    color: "#ff6f3d",
-  },
-  {
-    year: "2023",
-    text: "Launched Smoove Studio, our professional content creation and production facility, expanding our service offerings.",
-    icon: "studio",
-    side: "right",
-    color: "#795cf2",
-  },
-  {
-    year: "2024",
-    text: "Introduced Smoove247, our live streaming platform, connecting creators with global audiences around the clock.",
-    icon: "stream",
-    side: "left",
-    color: "#14b98d",
-  },
-  {
-    year: "2025",
-    text: "Launched Smoove Events, bringing our expertise to live event production and experiential marketing.",
-    icon: "events",
-    side: "right",
-    color: "#3c83ff",
-  },
-  {
-    year: "2026",
-    text: "Launched impact initiatives and continued expanding our network, serving clients globally while giving back to communities.",
-    icon: "impact",
-    side: "left",
-    color: "#f1a111",
-  },
-];
-
-function TimelineIcon({ type }: { type: IconType }) {
-  const common = {
-    width: 18,
-    height: 18,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "1.8",
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-
-  if (type === "spark") {
-    return (
-      <svg {...common}>
-        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.2 6.2l2.9 2.9M14.9 14.9l2.9 2.9M17.8 6.2l-2.9 2.9M9.1 14.9l-2.9 2.9" />
-      </svg>
-    );
-  }
-
-  if (type === "studio") {
-    return (
-      <svg {...common}>
-        <rect x="4" y="5" width="16" height="14" rx="2" />
-        <path d="M9 5v14M4 10h16" />
-      </svg>
-    );
-  }
-
-  if (type === "stream") {
-    return (
-      <svg {...common}>
-        <circle cx="7.5" cy="12" r="2" />
-        <path d="M12.5 9.5a3.5 3.5 0 0 1 0 5M15.5 7a7 7 0 0 1 0 10M18.5 4.5a10.5 10.5 0 0 1 0 15" />
-      </svg>
-    );
-  }
-
-  if (type === "events") {
-    return (
-      <svg {...common}>
-        <rect x="4" y="6" width="16" height="14" rx="2" />
-        <path d="M8 4v4M16 4v4M4 11h16" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg {...common}>
-      <path d="M12 4a8 8 0 1 0 8 8h-4l2.6-2.6L21 12h-3a6 6 0 1 1-1.8-4.2" />
-    </svg>
-  );
-}
-
 const values = [
-  { title: "Innovation", color: "#c8dcfb", icon: "01" },
-  { title: "Collaboration", color: "#f1e0ac", icon: "02" },
-  { title: "Excellence", color: "#d5e3f8", icon: "03" },
-  { title: "Impact", color: "#c8dcfb", icon: "04" },
-  { title: "Integrity", color: "#d5e3f8", icon: "05" },
+  {
+    title: "Creativity",
+    color: "#d5e3f8",
+    icon: "01",
+    text: "We think and build differently, approaching every idea with originality, strategy, and intention to create work that stands out and drives impact.",
+  },
+  {
+    title: "Community",
+    color: "#f1e0ac",
+    icon: "02",
+    text: "People first, always. We prioritize relationships, collaboration, and shared growth, building spaces where individuals feel valued and connected.",
+  },
+  {
+    title: "Empowerment",
+    color: "#d5e3f8",
+    icon: "03",
+    text: "Uplifting others is at our core. We create platforms, opportunities, and systems that help people grow in confidence, skill, and influence.",
+  },
+  {
+    title: "Innovation",
+    color: "#f1e0ac",
+    icon: "04",
+    text: "We embrace change and new ideas, constantly evolving our methods, tools, and thinking to stay ahead and deliver relevant solutions.",
+  },
+  {
+    title: "Purpose",
+    color: "#d5e3f8",
+    icon: "05",
+    text: "Every move has meaning. We build with intention, ensuring that our work aligns with our mission and creates lasting value.",
+  },
 ];
 
 const leaders = [
@@ -178,49 +104,35 @@ export default function AboutPage() {
     <div>
       <SiteHeader />
       <main className={`page-shell ${styles.main}`}>
+        <Link href="/" className={styles.backButton}>
+          <span className={styles.angledArrowLeft}>-&gt;</span> Back to home
+        </Link>
+
+        <Image
+          src="/about-hero.png"
+          alt="Smoove Network"
+          className={styles.storyImage}
+          width={1200}
+          height={400}
+          priority
+        />
+
         <section className={styles.story}>
-          <h1>Our Story</h1>
+          <h1>About Smoove Network</h1>
+          <h2>Building Brands, Shaping Culture, Driving Impact</h2>
           <p>
-            Smoove Network was born from a simple yet powerful idea: creativity and technology
-            should work hand in hand to create meaningful connections. Founded in 2019 by a group
-            of passionate creators and tech enthusiasts, we set out to build a company that bridges
-            the gap between traditional media and the digital future.
+            Smoove Network is a multi-industry creative and technology ecosystem committed to
+            building impactful brands, platforms, and communities. We operate at the intersection
+            of media, marketing, production, technology, and youth development, creating systems
+            that empower young people and businesses to grow with clarity and confidence.
           </p>
           <p>
-            What started as a small digital marketing agency has grown into a comprehensive network
-            of companies, each specializing in different aspects of the media and tech landscape.
-            From content creation to live streaming, from event production to digital strategy,
-            we&apos;ve built a portfolio of services that serve the evolving needs of modern brands
-            and creators.
-          </p>
-          <p>
-            Today, Smoove Network works with leading brands, emerging creators, and innovative
-            organizations across multiple industries. Our mission remains the same: to connect
-            creativity with technology in ways that create lasting impact.
+            Driven by creativity, structure, and purpose, Smoove Network exists to shape culture,
+            unlock opportunities, and deliver meaningful experiences across every industry we touch.
           </p>
         </section>
 
-        <section className={styles.journeySection}>
-          <h2>Our Journey</h2>
-          <div className={styles.timeline}>
-            <div className={styles.verticalLine} />
-            {timeline.map((item) => (
-              <div key={item.year} className={styles.timelineItem}>
-                <article
-                  className={`${styles.timelineCard} ${
-                    item.side === "right" ? styles.right : styles.left
-                  }`}
-                >
-                  <h3 style={{ color: item.color }}>{item.year}</h3>
-                  <p>{item.text}</p>
-                </article>
-                <span style={{ backgroundColor: item.color }} className={styles.point}>
-                  <TimelineIcon type={item.icon} />
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+        <TimelineSection />
 
         <section>
           <h2 className={styles.sectionTitle}>Our Core Values</h2>
@@ -229,10 +141,7 @@ export default function AboutPage() {
               <article className={styles.valueCard} key={`${value.title}-${i}`}>
                 <span style={{ backgroundColor: value.color }}>{value.icon}</span>
                 <h3>{value.title}</h3>
-                <p>
-                  We constantly push boundaries, embracing new technologies and creative approaches
-                  to solve problems and create opportunities.
-                </p>
+                <p>{value.text}</p>
               </article>
             ))}
           </div>

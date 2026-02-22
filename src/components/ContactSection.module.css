@@ -25,7 +25,7 @@
 .form input,
 .form textarea {
   width: 100%;
-  border: 1px solid #ff7e36;
+  border: 1px solid #a9a9a9;
   background: transparent;
   border-radius: 0.4rem;
   padding: 0.8rem 0.85rem;
@@ -83,6 +83,11 @@
   letter-spacing: 0.03em;
 }
 
+.angledArrow {
+  display: inline-block;
+  transform: rotate(-45deg);
+}
+
 .success,
 .error {
   margin-top: 0.8rem;
@@ -100,7 +105,8 @@
 
 @media (max-width: 980px) {
   .contact h2 {
-    font-size: clamp(1.8rem, 7.2vw, 2.35rem);
+    color: #000000;
+    font-size: clamp(2.2rem, 7.2vw, 2.8rem);
     line-height: 1.05;
   }
 

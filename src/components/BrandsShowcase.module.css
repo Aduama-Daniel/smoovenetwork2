@@ -3,11 +3,11 @@
   gap: 0.7rem;
   min-height: 300px;
   overflow: hidden;
-  border-radius: 0 0.8rem 0.8rem 0;
+  border-radius: 0.8rem;
 }
 
 .mobileWrapper {
-  display: none;
+  display: none !important;
 }
 
 .panel {
@@ -26,6 +26,10 @@
   position: relative;
   overflow: hidden;
   opacity: 0.82;
+}
+
+.panel:first-child {
+  border-radius: 0.8rem 0 0 0.8rem;
 }
 
 .panel:last-child {
@@ -80,7 +84,7 @@
 }
 
 .logoWrap :global(img) {
-  width: clamp(160px, 28vw, 340px);
+  width: clamp(80px, 28vw, 340px);
   height: auto;
   object-fit: contain;
 }
@@ -93,6 +97,11 @@
   transition: all 260ms ease;
   line-height: 1.35;
   text-align: center;
+}
+
+.angledArrow {
+  display: inline-block;
+  transform: rotate(-45deg);
 }
 
 .active .inner h3,
@@ -108,7 +117,7 @@
   }
 
   .mobileWrapper {
-    display: block;
+    display: block !important;
   }
 
   .mobileCard {
@@ -123,17 +132,21 @@
     display: flex;
     justify-content: flex-end;
     align-self: stretch;
+    gap: 0.35rem;
+    padding: 0.45rem 0.45rem 0;
   }
 
   .mobileTab {
-    width: 72px;
-    height: 36px;
+    width: 44px;
+    height: 22px;
     border: 0;
     cursor: pointer;
+    border-radius: 999px;
+    opacity: 0.85;
   }
 
   .mobileTab:last-child {
-    border-top-right-radius: 0.9rem;
+    border-top-right-radius: 999px;
   }
 
   .mobileContent {
@@ -170,8 +183,8 @@
 
 @media (max-width: 540px) {
   .mobileTab {
-    width: 64px;
-    height: 34px;
+    width: 40px;
+    height: 20px;
   }
 
   .mobileCard {

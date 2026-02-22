@@ -48,7 +48,7 @@ export default function ContactSection() {
   return (
     <section className={styles.contact}>
       <h2>
-        Love to hear from you,
+        We&apos;d love to hear from you,
         <br />
         Get in touch
       </h2>
@@ -73,20 +73,22 @@ export default function ContactSection() {
         </label>
         <div className={styles.formActions}>
           <button type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Just Send ->"}
+            {status === "sending" ? "Sending..." : "Submit"}
           </button>
           <div>
-            <a href="mailto:smoovenetwork247@gmail.com">EMAIL -&gt;</a>
+            <a href="mailto:smoovenetwork247@gmail.com">
+              EMAIL <span className={styles.angledArrow}>-&gt;</span>
+            </a>
             <a href="tel:+233556627122">+233 55 662 7122</a>
             <a href="https://x.com/smoove_network" target="_blank" rel="noopener noreferrer">
-              X @smoove_network -&gt;
+              X @smoove_network <span className={styles.angledArrow}>-&gt;</span>
             </a>
             <a
               href="https://instagram.com/smoove_network"
               target="_blank"
               rel="noopener noreferrer"
             >
-              IG @smoove_network -&gt;
+              IG @smoove_network <span className={styles.angledArrow}>-&gt;</span>
             </a>
           </div>
         </div>

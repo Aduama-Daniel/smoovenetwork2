@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./BrandsShowcase.module.css";
 
@@ -13,11 +13,11 @@ const brands = [
     href: "https://smoove247.com",
   },
   {
-    name: "Smoove Studio",
-    tagline: "Content Creation & Production Facility",
-    color: "#CADB21",
-    logo: "/smoove-studio.png",
-    href: "https://smoovestudio.com",
+    name: "Smoove Digital",
+    tagline: "Digital Strategy & Growth Marketing",
+    color: "#BFD98B",
+    logo: "/smoove-digital.png",
+    href: "https://smoovedigital.com",
   },
   {
     name: "Tixby",
@@ -27,16 +27,17 @@ const brands = [
     href: "https://tixby.app",
   },
   {
-    name: "Smoove Digital",
-    tagline: "Digital Strategy & Growth Marketing",
-    color: "#BFD98B",
-    logo: "/smoove-digital.png",
-    href: "https://smoovedigital.com",
+    name: "Smoove Studio",
+    tagline: "Content Creation & Production Facility",
+    color: "#2F2E2E",
+    logo: "/smoove-studio.png",
+    href: "https://smoovestudio.com",
   },
 ];
 
 export default function BrandsShowcase() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const activeBrand = brands[active];
 
   const getDistance = (index: number) => {
@@ -50,9 +51,23 @@ export default function BrandsShowcase() {
     return 0.85;
   };
 
+  useEffect(() => {
+    if (paused) return;
+
+    const interval = window.setInterval(() => {
+      setActive((current) => (current + 1) % brands.length);
+    }, 3200);
+
+    return () => window.clearInterval(interval);
+  }, [paused]);
+
   return (
     <>
-      <div className={styles.wrapper}>
+      <div
+        className={styles.wrapper}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
         {brands.map((brand, index) => {
           const isActive = index === active;
           const distance = getDistance(index);
@@ -81,7 +96,7 @@ export default function BrandsShowcase() {
                   <h3>{brand.name.toLowerCase()}</h3>
                 )}
                 <p>
-                  {brand.tagline} <span>-&gt;</span>
+                  {brand.tagline} <span className={styles.angledArrow}>-&gt;</span>
                 </p>
               </div>
             </a>
@@ -89,7 +104,13 @@ export default function BrandsShowcase() {
         })}
       </div>
 
-      <div className={styles.mobileWrapper}>
+      <div
+        className={styles.mobileWrapper}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+      >
         <div className={styles.mobileCard} style={{ backgroundColor: activeBrand.color }}>
           <div className={styles.mobileTabs}>
             {brands

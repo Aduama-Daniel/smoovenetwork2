@@ -3,10 +3,7 @@ import styles from "./SiteFooter.module.css";
 const socials = [
   { label: "Instagram", href: "https://instagram.com/smoove_network", icon: "ig" },
   { label: "X", href: "https://x.com/smoove_network", icon: "x" },
-  { label: "Facebook", href: "https://facebook.com/smoove_network", icon: "fb" },
-  { label: "YouTube", href: "https://youtube.com/@smoove_network", icon: "yt" },
-  { label: "LinkedIn", href: "https://linkedin.com/company/smoove_network", icon: "in" },
-  { label: "Telegram", href: "https://t.me/smoove_network", icon: "tg" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/smoovenetwork/", icon: "in" },
 ];
 
 function SocialIcon({ type }: { type: string }) {
@@ -85,8 +82,12 @@ export default function SiteFooter() {
             ))}
           </div>
           <div className={styles.links}>
-            <a href="#">Terms of service</a>
-            <a href="#">Privacy Policy</a>
+            <a href="#">
+              Terms of service <span className={styles.angledArrow}>-&gt;</span>
+            </a>
+            <a href="#">
+              Privacy Policy <span className={styles.angledArrow}>-&gt;</span>
+            </a>
           </div>
         </div>
       </div>

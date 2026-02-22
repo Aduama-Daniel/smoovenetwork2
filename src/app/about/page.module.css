@@ -3,18 +3,76 @@
   padding-bottom: 1rem;
 }
 
-.main section + section {
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  color: #6d737b;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  text-decoration: none;
+  gap: 0.3rem;
+  transition: transform 180ms ease, color 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+  padding: 0.22rem 0.28rem;
+  border-radius: 0.35rem;
+}
+
+.backButton:hover {
+  transform: translateX(-6px);
+  color: #ff7e36;
+  background-color: rgba(255,126,54,0.06);
+}
+
+.angledArrowLeft {
+  display: inline-block;
+  transform: rotate(135deg);
+}
+
+.backButton:active {
+  transform: translateX(-3px) scale(0.995);
+}
+
+.backButton:focus-visible {
+  outline: 2px solid rgba(255,126,54,0.12);
+  outline-offset: 3px;
+}
+
+.angledArrowLeft {
+  transition: transform 180ms ease, margin-left 180ms ease;
+}
+
+.backButton:hover .angledArrowLeft {
+  transform: translateX(-4px) rotate(135deg);
+}
+
+.storyImage {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.main section+section {
   margin-top: 3.5rem;
 }
 
 .story {
   max-width: 860px;
-  margin: 3.25rem auto 0;
+  margin: 0 0 3.25rem 0;
 }
 
 .story h1 {
-  text-align: center;
+  text-align: left;
   font-size: clamp(2rem, 3vw, 2.85rem);
+}
+
+.story h2 {
+  margin-top: 0.4rem;
+  color: #4f5e6f;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 600;
 }
 
 .story p {
@@ -32,7 +90,7 @@
 
 .journeySection h2,
 .sectionTitle {
-  text-align: center;
+  text-align: left;
   font-size: clamp(1.9rem, 2.6vw, 2.7rem);
   margin-bottom: 1.25rem;
 }
@@ -44,13 +102,20 @@
   gap: 1.15rem;
 }
 
-.verticalLine {
+.verticalLine,
+.verticalLineAnimated {
   position: absolute;
   left: 50%;
   top: 0;
   bottom: 0;
   width: 1px;
   background: #cecece;
+}
+
+.verticalLineAnimated {
+  bottom: auto;
+  transform: translateX(-50%);
+  z-index: 1;
 }
 
 .timelineItem {
@@ -62,7 +127,8 @@
   min-height: 118px;
 }
 
-.point {
+.point,
+.pointAnimated {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -76,14 +142,19 @@
   color: white;
   font-size: 1rem;
   z-index: 2;
-  box-shadow: 0 8px 20px rgba(30, 47, 66, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.pointAnimated {
+  transform: none;
+  /* Managed by framer motion inline styles */
 }
 
 .timelineCard {
-  background: #f3f3f3;
-  border: 1px solid #dde2e8;
+  background: #f9f9fa;
+  border: none;
   border-radius: 0.9rem;
-  padding: 1rem 1.1rem;
+  padding: 1.5rem 1.6rem;
   min-height: 118px;
   width: min(100%, 430px);
 }
@@ -154,7 +225,7 @@
   margin-top: 0;
 }
 
-.leadership > p {
+.leadership>p {
   max-width: 760px;
   margin: 0 auto;
   text-align: center;
@@ -199,7 +270,7 @@
 }
 
 @media (max-width: 1140px) {
-  .main section + section {
+  .main section+section {
     margin-top: 3rem;
   }
 
@@ -218,7 +289,7 @@
     margin-top: 2.2rem;
   }
 
-  .main section + section {
+  .main section+section {
     margin-top: 2.25rem;
   }
 
@@ -233,7 +304,8 @@
     min-height: 0;
   }
 
-  .verticalLine {
+  .verticalLine,
+  .verticalLineAnimated {
     display: none;
   }
 
@@ -245,18 +317,45 @@
     width: 100%;
   }
 
-  .point {
+  .point,
+  .pointAnimated {
     position: static;
     width: 38px;
     height: 38px;
     transform: none;
+    /* Removed !important to allow inline transform from framer-motion */
     margin-left: 0;
     margin-right: auto;
   }
 
-  .valueGrid,
+  .valueGrid {
+    display: flex;
+    gap: 0.75rem;
+    grid-template-columns: unset;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+
+  .valueCard {
+    flex: 0 0 calc(50vw - 0.5rem);
+    scroll-snap-align: start;
+  }
+
   .leaderGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    gap: 0.75rem;
+    grid-template-columns: unset;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+
+  .leaderCard {
+    flex: 0 0 calc(50vw - 0.5rem);
+    scroll-snap-align: start;
   }
 
   .leaderCard :global(img) {
@@ -266,9 +365,12 @@
 }
 
 @media (max-width: 560px) {
-  .valueGrid,
-  .leaderGrid {
-    grid-template-columns: 1fr;
+  .valueCard {
+    flex: 0 0 calc(70vw - 0.5rem);
+  }
+
+  .leaderCard {
+    flex: 0 0 calc(70vw - 0.5rem);
   }
 
   .leaderCard :global(img) {
