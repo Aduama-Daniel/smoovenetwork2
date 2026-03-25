@@ -15,7 +15,7 @@ const brands = [
   {
     name: "Smoove Digital",
     tagline: "Digital Strategy & Growth Marketing",
-    color: "#BFD98B",
+    color: "#D9E628",
     logo: "/smoove-digital.png",
     href: "https://smoovedigital.com",
   },
@@ -29,7 +29,7 @@ const brands = [
   {
     name: "Smoove Studio",
     tagline: "Content Creation & Production Facility",
-    color: "#2F2E2E",
+    color: "#19231B",
     logo: "/smoove-studio.png",
     href: "https://smoovestudio.com",
   },
